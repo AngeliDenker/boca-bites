@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boca Bites | Boca Raton</title>
+  <meta name="description" content="Boca Bites is a high-end Boca Raton dining experience with elegant flavors, warm hospitality, and unforgettable ambiance.">
+  <style>
+    :root {
+      --bg: #0f0d0a;
+      --bg-soft: #16120d;
+      --card: rgba(255, 255, 255, 0.04);
+      --text: #f5eee4;
+      --muted: #d0bfa7;
+      --gold: #d6a85e;
+      --gold-soft: #f0c98f;
+      --line: rgba(214, 168, 94, 0.28);
+      --max-width: 1100px;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Georgia", "Times New Roman", serif;
+      background: radial-gradient(circle at top, #23190f 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(92%, var(--max-width));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(10, 8, 5, 0.72);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold-soft);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 1rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links a {
+      color: #efddc6;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--gold);
+    }
+
+    section {
+      padding: 84px 0;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.76)),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=80")
+        center/cover no-repeat;
+      padding-top: 110px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 140px;
+      background: linear-gradient(to bottom, transparent, var(--bg));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      padding: 1rem;
+    }
+
+    .hero-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 0.82rem;
+      color: var(--gold-soft);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 8vw, 5.1rem);
+      line-height: 1.08;
+      letter-spacing: 0.04em;
+      margin-bottom: 1rem;
+      text-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: #f6e9d7;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.9rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      padding: 0.85rem 1.5rem;
+      cursor: pointer;
+      transition: 0.25s ease;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, #b9863a 100%);
+      color: #1f160c;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+    }
+
+    .btn-outline {
+      border-color: #f4d2a4;
+      color: #f4d2a4;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .btn-outline:hover {
+      background: rgba(244, 210, 164, 0.12);
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 4vw, 2.4rem);
+      margin-bottom: 0.5rem;
+      color: #ffedd1;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 2rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .about-card p + p {
+      margin-top: 0.85rem;
+    }
+
+    .about-image {
+      border-radius: var(--radius);
+      min-height: 320px;
+      background:
+        linear-gradient(rgba(12, 9, 6, 0.35), rgba(12, 9, 6, 0.35)),
+        url("https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1000&q=80")
+        center/cover no-repeat;
+      border: 1px solid var(--line);
+    }
+
+    .menu-categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .menu-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .menu-card h3 {
+      color: var(--gold-soft);
+      margin-bottom: 1rem;
+      letter-spacing: 0.03em;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(214, 168, 94, 0.15);
+    }
+
+    .menu-item:last-child {
+      border-bottom: 0;
+    }
+
+    .menu-item small {
+      color: var(--muted);
+      display: block;
+      line-height: 1.45;
+    }
+
+    .price {
+      color: var(--gold-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+    }
+
+    form {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    label {
+      font-size: 0.9rem;
+      color: #f1dbbc;
+      margin-bottom: 0.2rem;
+      display: block;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(214, 168, 94, 0.35);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      padding: 0.72rem 0.78rem;
+      font: inherit;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: 2px solid rgba(214, 168, 94, 0.25);
+      border-color: var(--gold);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .contact-info strong {
+      color: var(--gold-soft);
+    }
+
+    .status-message {
+      min-height: 1.5em;
+      font-size: 0.92rem;
+      color: #f6d8ad;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.2rem 0 1.8rem;
+      margin-top: 1rem;
+      background: rgba(5, 4, 3, 0.4);
+    }
+
+    .footer-content {
+      display: grid;
+      gap: 0.4rem;
+      text-align: center;
+      color: #d9c5a5;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid,
+      .menu-categories,
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image {
+        min-height: 260px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: rgba(11, 8, 5, 0.96);
+        border-bottom: 1px solid var(--line);
+        display: grid;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.28s ease;
+      }
+
+      .nav-links li {
+        border-top: 1px solid rgba(214, 168, 94, 0.2);
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 0.95rem 4%;
+      }
+
+      .nav-links.open {
+        max-height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav">
+      <a href="#top" class="brand">BOCA BITES</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="menu-links">Menu</button>
+      <ul id="menu-links" class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#reservations">Reservations</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-content container">
+        <p class="hero-kicker">Boca Raton Fine Dining</p>
+        <h1>Boca Bites</h1>
+        <p>Elevated coastal cuisine, handcrafted cocktails, and an intimate, golden ambiance designed for unforgettable evenings.</p>
+        <div class="hero-actions">
+          <a href="#reservations" class="btn btn-primary">Reserve a Table</a>
+          <a href="#menu" class="btn btn-outline">Explore Menu</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">Our Story</h2>
+        <p class="section-subtitle">At Boca Bites, we blend Florida freshness with contemporary culinary artistry, bringing warm hospitality to every table.</p>
+
+        <div class="about-grid">
+          <article class="about-card">
+            <p>
+              Nestled in the heart of Boca Raton, Boca Bites is where elegant interiors and bold, seasonal flavors meet. Our chefs craft each dish with locally sourced ingredients and a passion for refined simplicity.
+            </p>
+            <p>
+              Whether you're celebrating a special occasion or enjoying a relaxed dinner, our team creates a personalized experience from first sip to final bite.
+            </p>
+          </article>
+          <div class="about-image" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <h2 class="section-title">Signature Menu</h2>
+        <p class="section-subtitle">A curated selection of chef favorites, inspired by coastal ingredients and timeless technique.</p>
+
+        <div class="menu-categories">
+          <article class="menu-card">
+            <h3>Appetizers</h3>
+            <div class="menu-item">
+              <div>
+                Truffle Burrata
+                <small>Heirloom tomatoes, basil oil, toasted focaccia</small>
+              </div>
+              <span class="price">$16</span>
+            </div>
+            <div class="menu-item">
+              <div>
+                Crispy Calamari
+                <small>Lemon aioli, chili flakes, parsley</small>
+              </div>
+              <span class="price">$18</span>
+            </div>
+            <div class="menu-item">
+              <div>
+                Tuna Tartare
+                <small>Avocado mousse, citrus soy, wonton crisps</small>
+              </div>
+              <span class="price">$21</span>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <h3>Mains</h3>
+            <div class="menu-item">
+              <div>
+                Filet Mignon
+                <small>Black garlic butter, potato pave, broccolini</small>
+              </div>
+              <span class="price">$46</span>
+            </div>
+            <div class="menu-item">
+              <div>
+                Chilean Sea Bass
+                <small>Saffron risotto, charred asparagus, beurre blanc</small>
+              </div>
+              <span class="price">$42</span>
+            </div>
+            <div class="menu-item">
+              <div>
+                Wild Mushroom Pappardelle
+                <small>Truffle cream, aged parmesan, herbs</small>
+              </div>
+              <span class="price">$32</span>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <h3>Desserts</h3>
+            <div class="menu-item">
+              <div>
+                Vanilla Bean Creme Brulee
+                <small>Fresh berries, almond tuile</small>
+              </div>
+              <span class="price">$13</span>
+            </div>
+            <div class="menu-item">
+              <div>
+                Molten Chocolate Cake
+                <small>Gold leaf garnish, vanilla gelato</small>
+              </div>
+              <span class="price">$14</span>
+            </div>
+            <div class="menu-item">
+              <div>
+                Key Lime Silk Pie
+                <small>Whipped mascarpone, citrus zest</small>
+              </div>
+              <span class="price">$12</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reservations">
+      <div class="container">
+        <h2 class="section-title">Reservations & Contact</h2>
+        <p class="section-subtitle">Reserve your table or send us a message, and our team will confirm shortly.</p>
+
+        <div class="contact-wrap">
+          <article class="panel">
+            <form id="reservation-form" novalidate>
+              <div>
+                <label for="name">Full Name</label>
+                <input id="name" name="name" type="text" placeholder="Your name" required>
+              </div>
+              <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required>
+              </div>
+              <div>
+                <label for="date">Preferred Date</label>
+                <input id="date" name="date" type="date" required>
+              </div>
+              <div>
+                <label for="time">Preferred Time</label>
+                <select id="time" name="time" required>
+                  <option value="" selected disabled>Select a time slot</option>
+                  <option>11:00 AM</option>
+                  <option>11:30 AM</option>
+                  <option>12:00 PM</option>
+                  <option>12:30 PM</option>
+                  <option>1:00 PM</option>
+                  <option>1:30 PM</option>
+                  <option>2:00 PM</option>
+                  <option>2:30 PM</option>
+                  <option>3:00 PM</option>
+                  <option>3:30 PM</option>
+                  <option>4:00 PM</option>
+                  <option>4:30 PM</option>
+                  <option>5:00 PM</option>
+                  <option>5:30 PM</option>
+                  <option>6:00 PM</option>
+                  <option>6:30 PM</option>
+                  <option>7:00 PM</option>
+                  <option>7:30 PM</option>
+                  <option>8:00 PM</option>
+                  <option>8:30 PM</option>
+                  <option>9:00 PM</option>
+                  <option>9:30 PM</option>
+                  <option>10:00 PM</option>
+                </select>
+              </div>
+              <div>
+                <label for="guests">Guests</label>
+                <select id="guests" name="guests" required>
+                  <option value="" selected disabled>Select party size</option>
+                  <option>2 Guests</option>
+                  <option>3 Guests</option>
+                  <option>4 Guests</option>
+                  <option>5 Guests</option>
+                  <option>6+ Guests</option>
+                </select>
+              </div>
+              <div>
+                <label for="message">Special Requests</label>
+                <textarea id="message" name="message" placeholder="Dietary needs, celebration, seating preferences..."></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Submit Reservation</button>
+              <p class="status-message" id="form-status" aria-live="polite"></p>
+            </form>
+          </article>
+
+          <article class="panel contact-info" id="contact">
+            <p><strong>Phone:</strong> (561) 555-0148</p>
+            <p><strong>Email:</strong> reservations@bocabites.com</p>
+            <p><strong>Address:</strong> 215 East Palmetto Park Rd, Boca Raton, FL 33432</p>
+            <p><strong>Hours:</strong> Mon-Thu 5:00 PM-10:00 PM<br>Fri-Sat 5:00 PM-11:00 PM<br>Sun 4:30 PM-9:30 PM</p>
+            <p>Private dining and event bookings available upon request.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <p>Boca Bites | 215 East Palmetto Park Rd, Boca Raton, FL 33432</p>
+      <p>Open Daily | Elegant Dining, Warm Hospitality</p>
+      <p>&copy; <span id="year"></span> Boca Bites. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector(".nav-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    const linkItems = document.querySelectorAll(".nav-links a");
+
+    navToggle.addEventListener("click", () => {
+      const expanded = navToggle.getAttribute("aria-expanded") === "true";
+      navToggle.setAttribute("aria-expanded", String(!expanded));
+      navLinks.classList.toggle("open");
+    });
+
+    linkItems.forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const form = document.getElementById("reservation-form");
+    const status = document.getElementById("form-status");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (!form.checkValidity()) {
+        status.textContent = "Please complete all required fields before submitting.";
+        return;
+      }
+
+      const name = document.getElementById("name").value.trim();
+      const date = document.getElementById("date").value;
+      const time = document.getElementById("time").value;
+      const guests = document.getElementById("guests").value;
+      const formattedDate = new Date(date + "T00:00:00").toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      });
+
+      status.textContent = "Reservation confirmed for " + name + " on " + formattedDate + " at " + time + " for " + guests + ".";
+      form.reset();
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
